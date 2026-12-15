@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Łączymy zmienne kolorów z nazwami klas Tailwinda (np. bg-primary, text-muted-foreground).
+   Tej części nie trzeba zmieniać. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-truth: var(--truth);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* MOTYW: ciepły, kremowy z leśną zielenią i pomarańczowym akcentem.
+   Aby zmienić wygląd, wystarczy zmienić kolory poniżej. */
+:root {
+  --radius: 1rem;                    /* bardziej zaokrąglone rogi kart i przycisków */
+
+  --background: #f3ecdc;             /* tło strony: kremowe */
+  --foreground: #2b2a22;             /* kolor tekstu: ciemny brąz */
+
+  --card: #fffaf0;                   /* tło kart: jasny krem */
+  --card-foreground: #2b2a22;        /* tekst na kartach */
+
+  --primary: #2f5d3a;                /* główny kolor, np. przycisk "Zacznij grę": leśna zieleń */
+  --primary-foreground: #fffaf0;     /* tekst na głównym kolorze */
+
+  --secondary: #e6dcc3;              /* kolor pomocniczy */
+  --secondary-foreground: #2b2a22;
+
+  --muted: #e9e0ca;                  /* wyciszone tło */
+  --muted-foreground: #7a7360;       /* wyciszony tekst, np. podpisy */
+
+  --accent: #f0d9a8;                 /* akcent, np. podświetlenie wiersza tabeli */
+  --accent-foreground: #2b2a22;
+
+  --destructive: #b3412c;            /* błędy i komunikaty ostrzegawcze: ceglasta czerwień */
+
+  --border: #d8cdb0;                 /* ramki */
+  --input: #d8cdb0;                  /* ramka pola na nick */
+  --ring: #e08a2c;                   /* obwódka aktywnego pola: pomarańczowa */
+
+  --truth: #2f7d4f;                  /* kolor wyniku w km i prawdziwego położenia miasta */
+}
+
+/* Style podstawowe dla całej strony */
+@layer base {
+  * {
+    @apply border-border; /* wszystkie ramki w kolorze --border */
+  }
+  body {
+    @apply bg-background text-foreground; /* tło i kolor tekstu strony */
+  }
+}
