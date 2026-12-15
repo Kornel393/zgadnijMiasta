@@ -55,7 +55,7 @@ export async function POST(req) {
   }
 
   // KROK 7. Odsyłamy do przeglądarki id gry i pierwsze miasto
-  // (współrzędne miasta zostają na serwerze, przeglądarka dostaje tylko nazwę)
+  // (współrzędne miasta zostają na serwerze, przeglądarka dostaje tylko nazwę)//
   return Response.json({
     gameId: game.id,
     city: { id: cities[0].id, name: cities[0].name, round: 1 },
